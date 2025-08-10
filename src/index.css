@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+   --color-brand: #22c55e;
+   --color-brand-dark: #166534;
+}
+
+@layer components {
+  .card {
+    @apply bg-white shadow rounded-xl p-8;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-gray-200 px-3 py-2 outline-none;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2 font-medium;
+  }
+
+  .btn-brand {
+    @apply inline-flex items-center justify-center rounded-md px-4 py-2 font-medium bg-brand text-white hover:bg-brand-dark cursor-pointer;
+  }
+
+  .link {
+    @apply text-brand hover:underline;
+  }
+}
