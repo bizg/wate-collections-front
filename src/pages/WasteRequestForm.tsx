@@ -6,20 +6,22 @@ import Input from "../components/Input";
 export default function WasteRequestForm() {
   const [wasteType, setWasteType] = useState("");
   const [estimatedWeight, setEstimatedWeight] = useState("");
+  const [frequency, setFrequency] = useState("");
   const [preferredPickupDate, setPreferredPickupDate] = useState("");
   const [pickupAddress, setPickupAddress] = useState("");
   const [additionalNotes, setAdditionalNotes] = useState("");
   const [ok, setOk] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null); 
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setOk(null);
     setError(null);
-    try {
+    try { 
       await wasteApi.create({
         wasteType: wasteType as any,
         estimatedWeight: Number(estimatedWeight),
+        frequency: frequency as any,
         preferredPickupDate,
         pickupAddress,
         additionalNotes,
@@ -27,6 +29,7 @@ export default function WasteRequestForm() {
       setOk("Solicitud enviada correctamente");
       setWasteType("");
       setEstimatedWeight("");
+      setFrequency("");
       setPreferredPickupDate("");
       setPickupAddress("");
       setAdditionalNotes("");
@@ -67,6 +70,24 @@ export default function WasteRequestForm() {
           onChange={(e) => setEstimatedWeight(e.target.value)}
           required
         />
+        <label className="block space-y-1">
+          <span className="text-sm text-gray-700">Frecuencia</span>
+          <select
+            className="input"
+            value={frequency}
+            onChange={(e) => setFrequency(e.target.value)}
+            required
+          >
+            <option value="" disabled>
+              Seleccione una frecuencia
+            </option>
+            <option value="unique">Única</option>
+            <option value="daily">Diaria</option>
+            <option value="weekly">Semanal</option>
+            <option value="biweekly">Cada 2 semanas</option>
+            <option value="monthly">Mensual</option>
+          </select>
+        </label>
         <Input
           label="Fecha Preferida"
           type="datetime-local"

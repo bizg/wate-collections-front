@@ -25,6 +25,8 @@ export default function WasteRequestsList() {
               <th className="py-2 pr-4">Peso (kg)</th>
               <th className="py-2 pr-4">Fecha preferida</th>
               <th className="py-2 pr-4">Dirección</th>
+              <th className="py-2 pr-4">Frecuencia</th>
+              <th className="py-2 pr-4">Próxima recolección</th>
               <th className="py-2 pr-4">Notas</th>
             </tr>
           </thead>
@@ -37,6 +39,10 @@ export default function WasteRequestsList() {
                   {new Date(i.preferredPickupDate).toLocaleString()}
                 </td>
                 <td className="py-2 pr-4">{i.pickupAddress}</td>
+                <td className="py-2 pr-4">{i.frequency || "-"}</td>
+                <td className="py-2 pr-4">
+                  {i.frequency === 'unique' ? "-" : (i.nextPickupDate ? new Date(i.nextPickupDate).toLocaleString() : "-")}
+                </td>
                 <td className="py-2 pr-4">{i.additionalNotes || "-"}</td>
               </tr>
             ))}
