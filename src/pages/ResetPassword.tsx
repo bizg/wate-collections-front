@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { authApi } from "../api/auth.api";
 import AuthCard from "../components/AuthCard";
 import Button from "../components/Button";
@@ -26,8 +26,8 @@ export default function ResetPassword() {
   return (
     <AuthCard title="Restablecer contraseña">
       {done ? (
-        <div className="text-green-600">
-          Tu contraseña ha sido actualizada. Ya puedes iniciar sesión.
+        <div className="mt-1">
+          Tu contraseña ha sido actualizada. Ya puedes <Link className="link text-green-600" to="/login">iniciar sesión.</Link>
         </div>
       ) : (
         <form onSubmit={onSubmit} className="space-y-3">
