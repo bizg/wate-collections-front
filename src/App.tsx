@@ -9,6 +9,7 @@ import Register from "./pages/Register";
 import ResetPassword from "./pages/ResetPassword";
 import WasteRequestForm from "./pages/WasteRequestForm";
 import WasteRequestsList from "./pages/WasteRequestsList";
+import Report from "./pages/Report";
 
 function AppShell({ children }: { children: React.ReactNode }) {
   return (
@@ -50,6 +51,14 @@ export default function App() {
               element={
                 <AppShell>
                   <WasteRequestsList />
+                </AppShell>
+              }
+            />
+            <Route
+              path="/reports"
+              element={
+                <AppShell>
+                  <Report />
                 </AppShell>
               }
             />
